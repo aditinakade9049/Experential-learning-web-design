@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Pasta Bella</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  color: #f9fafb;
+  font-family: "Poppins", sans-serif;
+}
+
+
+.navbar {
+  background: rgba(30, 27, 75, 0.9);
+}
+
+
+.btn-custom {
+  background: linear-gradient(45deg, #a78bfa, #6366f1);
+  color: #fff;
+  border: none;
+}
+
+.btn-veg { background: #22c55e; }
+.btn-nonveg { background: #ef4444; color:#fff; }
+
+
+.card {
+  background: rgba(30, 41, 59, 0.7);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+
+#menu { background:#020617; }
+
+
+input[type="radio"] { display:none; }
+
+#veg:checked ~ #menuItems .nonveg { display:none; }
+#nonveg:checked ~ #menuItems .veg { display:none; }
+#all:checked ~ #menuItems .menu-item { display:block; }
+
+
+#successMsg { display:none; color:#22c55e; font-weight:bold; text-align:center; }
+#submitToggle:checked ~ #successMsg { display:block; }
+
+
+.fade-in {
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+</style>
+</head>
+
+ <body>
+    <nav class="navbar navbar-expand-lg fixed-top shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">🍝 La Pasta Bella</a>
+        <button
+          class="navbar-toggler bg-light"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="nav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#gallery">Gallery</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#reservation">Reservation</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section
+      class="d-flex align-items-center justify-content-center text-center text-white"
+      style="
+        height: 100vh;
+        background: url(&quot;https://images.unsplash.com/photo-1600891964599-f61ba0e24092&quot;)
+          center/cover no-repeat;
+      "
+    >
+      <div class="p-5 rounded hero-overlay">
+        <h1 class="display-4">Authentic Italian Experience</h1>
+        <p class="lead">Fresh Pasta. Cozy Ambiance. Memorable Moments.</p>
+        <a href="#reservation" class="btn btn-custom mt-3 px-4">Book Now</a>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-5 container fade-in">
+      <h2 class="text-center">Our Ambiance</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <img
+            src="https://www.ambitionhotels.com/images/restaurant%2022.webp"
+            class="img-fluid rounded shadow"
+          />
+        </div>
+        <div class="col-md-4">
+          <img
+            src="https://images-luxe.outlookindia.com/2024/09/26051458/Armani_Caffe-Interiors-New.jpg"
+            class="img-fluid rounded shadow"
+          />
+        </div>
+        <div class="col-md-4">
+          <img
+            src="https://iposos.com/wp-content/uploads/2024/01/ronnyps_Create_an_image_that_features_in_the_foreground_a_dish__c638b2da-0626-43a4-b7dc-2bfeb39743b7.webp"
+            class="img-fluid rounded shadow"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-5 fade-in">
+      <div class="container">
+        <h2 class="text-center">Our Menu</h2>
+
+        <div class="text-center mb-4">
+          <button onclick="filterMenu('all')" class="btn btn-custom">
+            All
+          </button>
+          <button onclick="filterMenu('veg')" class="btn btn-veg">Veg</button>
+          <button onclick="filterMenu('nonveg')" class="btn btn-nonveg">
+            Non-Veg
+          </button>
+        </div>
+
+        <div class="row g-4" id="menuItems">
+          <!-- 6 VEG -->
+          <div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://3f4c2184e060ce99111b-f8c0985c8cb63a71df5cb7fd729edcab.ssl.cf2.rackcdn.com/media/16225/tomatomargheritapasta.jpg"
+              />
+              <div class="card-body">
+                <h5>Margherita Pasta</h5>
+                <p>Classic tomato sauce & basil</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://hips.hearstapps.com/hmg-prod/images/classic-cheese-pizza-recipe-2-64429a0cb408b.jpg"
+              />
+              <div class="card-body">
+                <h5>Veg Cheese Pizza</h5>
+                <p>Loaded with extra cheese</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://i.ytimg.com/vi/nPPNmjiGCCk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBpSPEKcY0CCK-By9uh0oF_zjWobw"
+              />
+              <div class="card-body">
+                <h5>Veg Manchurian</h5>
+                <p>Spicy & crispy</p>
+              </div>
+            </div>
+          </div>
+
+         
+
+          
+
+          <div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://farm5.staticflickr.com/4244/34375209303_fe133a2921_o_d.png"
+              />
+              <div class="card-body">
+                <h5>Paneer Butter Masala</h5>
+                <p>Creamy curry</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 NON VEG -->
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img src="https://i.ytimg.com/vi/oHmyijsrxos/hq720.jpg" />
+              <div class="card-body">
+                <h5>Chicken Alfredo</h5>
+                <p>Creamy white sauce</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img
+                src="https://media.hellofresh.com/q_100,w_3840,f_auto,c_limit,fl_lossy/recipes/image/garlic-butter-shrimp-scampi-9604b5c4.jpg"
+              />
+              <div class="card-body">
+                <h5>Shrimp Scampi</h5>
+                <p>Garlic butter shrimp</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img
+                src="https://m.media-amazon.com/images/I/61HUPTX8p6L._AC_UF894,1000_QL80_.jpg" style="width: 350px; height: 350px;"
+              />
+              <div class="card-body">
+                <h5>Mocktail Lassi</h5>
+                <p>Refreshing drink</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img
+                src="https://cdn.pixabay.com/photo/2023/05/31/11/14/smoothie-8031132_640.jpg"
+              />
+              <div class="card-body">
+                <h5>Smoothie</h5>
+                <p>Refreshing fruit smoothie</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img
+                src="https://thumbs.dreamstime.com/b/mango-lassi-smoothie-big-glass-mint-leaf-side-angle-isolated-over-colourful-background-selective-focus-mango-lassi-115643188.jpg" style="width: 350px; height: 350px;"
+              />
+              <div class="card-body">
+                <h5>Mango Lassi</h5>
+                <p>Refreshing yogurt drink</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 menu-item nonveg">
+            <div class="card">
+              <img
+                src="https://cdnimg.webstaurantstore.com/uploads/blog/2019/5/hurricane-glass.jpg"
+              />
+              <div class="card-body">
+                <h5>Cocktail</h5>
+                <p>Mixed drink</p>
+              </div>
+            </div>
+          </div>
+
+           <div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0687/6050/2545/files/ginger-slices-jagger.webp?v=1688973432"
+              />
+              <div class="card-body">
+                <h5>Tea</h5>
+                <p>Delitious Ginger tea</p>
+              </div>
+            </div>
+          </div>
+
+<div class="col-md-4 menu-item veg">
+            <div class="card">
+              <img
+                src="https://content.jdmagicbox.com/comp/def_content/coffee_shops/default-coffee-shops-7.jpg"
+              />
+              <div class="card-body">
+                <h5>Coffee</h5>
+                <p>Nestcafe coffee</p>
+              </div>
+            </div>
+          </div>          
+
+        </div>
+      </div>
+    </section>
+
+
+    
+    <section id="reservation" class="py-5 fade-in">
+      <div class="container">
+        <div class="card p-4">
+          <h2 class="text-center">Book a Table</h2>
+          <form class="row g-3" onsubmit="submitForm(event)">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <input
+                type="email"
+                class="form-control"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="col-md-4">
+              <input type="date" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+              <input type="time" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+              <input
+                type="number"
+                class="form-control"
+                placeholder="Guests"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <button class="btn btn-custom w-100">Reserve Now</button>
+            </div>
+          </form>
+          <div id="successMsg">
+            ✅ Your table has been successfully reserved!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center py-3 text-white">
+      <p>© 2026 La Pasta Bella</p>
+    </footer>
+</body>
+</html>
